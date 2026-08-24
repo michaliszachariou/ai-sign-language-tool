@@ -1,0 +1,90 @@
+/**
+ * AI Sign Language Tool — admin styles.
+ */
+
+.slt-wrap .slt-callout {
+	margin: 18px 0;
+	padding: 14px 16px;
+	border-left: 4px solid #8a5a00;
+	background: #fff8e6;
+	border-radius: 4px;
+}
+
+.slt-wrap .slt-callout h2 {
+	margin: 0 0 6px;
+	font-size: 14px;
+}
+
+.slt-wrap .slt-callout p {
+	margin: 0;
+	max-width: 78ch;
+}
+
+.slt-wrap table.slt-coverage th.num,
+.slt-wrap table td.num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.slt-bar {
+	position: relative;
+	width: 140px;
+	height: 10px;
+	border-radius: 999px;
+	background: #e3e6ec;
+	overflow: hidden;
+}
+
+.slt-bar span {
+	display: block;
+	height: 100%;
+	background: #2b6cb0;
+}
+
+.slt-pill {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.7;
+}
+
+.slt-pill--on,
+.slt-pill--ok { background: #d7f0dd; color: #14532d; }
+.slt-pill--off { background: #e6e8ec; color: #40454f; }
+.slt-pill--warn { background: #fdf0cf; color: #6b4700; }
+.slt-pill--bad { background: #fadcdc; color: #7a1d1d; }
+
+.slt-muted { color: #646970; }
+
+.slt-check {
+	display: block;
+	margin-bottom: 6px;
+}
+
+.slt-inline-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.slt-quote {
+	max-width: 46ch;
+	margin-bottom: 4px;
+	font-style: italic;
+}
+
+.slt-gloss-code {
+	display: inline-block;
+	max-width: 46ch;
+	font-size: 11px;
+}
+
+.slt-meta textarea.code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12px;
+}
