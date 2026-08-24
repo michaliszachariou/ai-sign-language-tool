@@ -1,0 +1,450 @@
+/**
+ * AI Sign Language Tool — front-end player styles.
+ *
+ * Everything is namespaced under .slt- and uses custom properties so the theme
+ * can be re-skinned from one place. Colours are checked against WCAG 1.4.3 at
+ * 4.5:1 or better, since the audience for this tool includes people who rely on
+ * it as their primary route into the content.
+ */
+
+.slt-root {
+	--slt-bg: #ffffff;
+	--slt-fg: #14161a;
+	--slt-muted: #5b6270;
+	--slt-accent: #14487f;
+	--slt-accent-fg: #ffffff;
+	--slt-border: #d3d8e0;
+	--slt-stage-bg: #eef1f6;
+	--slt-focus: #ffb400;
+	--slt-radius: 12px;
+	--slt-shadow: 0 12px 32px rgba( 12, 20, 35, 0.22 );
+
+	position: fixed;
+	z-index: 99000;
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.45;
+	color: var( --slt-fg );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.slt-root {
+		--slt-bg: #171a1f;
+		--slt-fg: #f2f4f7;
+		--slt-muted: #a7aeba;
+		--slt-accent: #7fb2ef;
+		--slt-accent-fg: #0b1220;
+		--slt-border: #333a45;
+		--slt-stage-bg: #0f1216;
+	}
+}
+
+.slt-root[ data-position='bottom-right' ] { right: 20px; bottom: 20px; }
+.slt-root[ data-position='bottom-left' ] { left: 20px; bottom: 20px; }
+.slt-root[ data-position='top-right' ] { right: 20px; top: 20px; }
+.slt-root[ data-position='top-left' ] { left: 20px; top: 20px; }
+
+/* Launcher ---------------------------------------------------------------- */
+
+.slt-launcher {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border: 2px solid transparent;
+	border-radius: 999px;
+	background: var( --slt-accent );
+	color: var( --slt-accent-fg );
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: var( --slt-shadow );
+	/* 48px minimum so it clears WCAG 2.5.8 target size on touch. */
+	min-height: 48px;
+}
+
+.slt-launcher:hover { filter: brightness( 1.1 ); }
+
+.slt-launcher:focus-visible,
+.slt-close:focus-visible,
+.slt-btn:focus-visible,
+.slt-signable:focus-visible,
+.slt-selection-btn:focus-visible {
+	outline: 3px solid var( --slt-focus );
+	outline-offset: 2px;
+}
+
+.slt-root.is-open .slt-launcher { display: none; }
+
+/* Panel ------------------------------------------------------------------- */
+
+.slt-panel {
+	display: flex;
+	flex-direction: column;
+	width: min( 92vw, 360px );
+	max-height: min( 82vh, 620px );
+	overflow: auto;
+	background: var( --slt-bg );
+	border: 1px solid var( --slt-border );
+	border-radius: var( --slt-radius );
+	box-shadow: var( --slt-shadow );
+}
+
+.slt-root[ data-size='small' ] .slt-panel { width: min( 92vw, 280px ); }
+.slt-root[ data-size='large' ] .slt-panel { width: min( 94vw, 460px ); }
+
+.slt-panel[ hidden ] { display: none; }
+
+.slt-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var( --slt-border );
+}
+
+.slt-panel__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.slt-panel__head-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.slt-language {
+	max-width: 150px;
+	padding: 5px 6px;
+	border: 1px solid var( --slt-border );
+	border-radius: 6px;
+	background: var( --slt-bg );
+	color: var( --slt-fg );
+	font-size: 13px;
+}
+
+.slt-close {
+	width: 36px;
+	height: 36px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var( --slt-fg );
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.slt-close:hover { background: var( --slt-stage-bg ); }
+
+/* Stage ------------------------------------------------------------------- */
+
+.slt-stage {
+	position: relative;
+	background: var( --slt-stage-bg );
+}
+
+.slt-stage__media {
+	position: relative;
+	/* Signing space is roughly square: a head-and-torso framing needs the
+	   width for two-handed signs. */
+	aspect-ratio: 1 / 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.slt-video,
+.slt-avatar {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	background: var( --slt-stage-bg );
+}
+
+.slt-video[ hidden ] { display: none; }
+
+.slt-stage__status {
+	margin: 0;
+	padding: 8px 12px;
+	min-height: 1.5em;
+	font-size: 13px;
+	color: var( --slt-muted );
+	border-top: 1px solid var( --slt-border );
+}
+
+/* Controls ---------------------------------------------------------------- */
+
+.slt-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var( --slt-border );
+}
+
+.slt-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 12px;
+	border: 1px solid var( --slt-border );
+	border-radius: 8px;
+	background: var( --slt-bg );
+	color: var( --slt-fg );
+	font: inherit;
+	cursor: pointer;
+}
+
+.slt-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.slt-btn--primary {
+	background: var( --slt-accent );
+	border-color: var( --slt-accent );
+	color: var( --slt-accent-fg );
+	font-weight: 600;
+}
+
+.slt-icon {
+	display: block;
+	width: 0;
+	height: 0;
+}
+
+.slt-icon--play {
+	border-top: 9px solid transparent;
+	border-bottom: 9px solid transparent;
+	border-left: 15px solid currentColor;
+}
+
+.slt-play.is-playing .slt-icon--play {
+	width: 14px;
+	height: 18px;
+	border: 0;
+	border-left: 5px solid currentColor;
+	border-right: 5px solid currentColor;
+}
+
+.slt-icon--replay {
+	width: 16px;
+	height: 16px;
+	border: 2.5px solid currentColor;
+	border-radius: 50%;
+	border-top-color: transparent;
+}
+
+.slt-field--speed {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	font-size: 12px;
+	color: var( --slt-muted );
+}
+
+.slt-speed { width: 84px; }
+
+.slt-speed__value {
+	min-width: 3ch;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Readout ----------------------------------------------------------------- */
+
+.slt-readout {
+	padding: 10px 12px;
+	font-size: 13px;
+}
+
+.slt-readout p { margin: 0 0 6px; }
+
+.slt-readout__label {
+	font-weight: 700;
+	color: var( --slt-muted );
+}
+
+.slt-gloss__value {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	letter-spacing: 0.02em;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.slt-panel__foot {
+	padding: 10px 12px;
+	border-top: 1px solid var( --slt-border );
+}
+
+.slt-disclaimer {
+	margin: 0 0 8px;
+	padding-left: 22px;
+	position: relative;
+	font-size: 12px;
+	line-height: 1.4;
+	color: var( --slt-muted );
+}
+
+.slt-disclaimer::before {
+	content: '!';
+	position: absolute;
+	left: 0;
+	top: 1px;
+	display: grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #8a5a00;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.slt-report-open {
+	border: 0;
+	background: none;
+	padding: 0;
+	color: var( --slt-accent );
+	font: inherit;
+	font-size: 12px;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.slt-report-open:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Report form ------------------------------------------------------------- */
+
+.slt-report {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px;
+	border-top: 1px solid var( --slt-border );
+	background: var( --slt-stage-bg );
+}
+
+.slt-report__label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.slt-report select,
+.slt-report textarea {
+	width: 100%;
+	padding: 7px 8px;
+	border: 1px solid var( --slt-border );
+	border-radius: 6px;
+	background: var( --slt-bg );
+	color: var( --slt-fg );
+	font: inherit;
+	font-size: 13px;
+}
+
+.slt-report__actions {
+	display: flex;
+	gap: 8px;
+}
+
+.slt-report__thanks {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* Page triggers ----------------------------------------------------------- */
+
+.slt-signable {
+	cursor: pointer;
+	border-radius: 4px;
+	transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.slt-signable:hover,
+.slt-signable:focus-visible {
+	background-color: rgba( 20, 72, 127, 0.09 );
+	box-shadow: 0 0 0 4px rgba( 20, 72, 127, 0.09 );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.slt-signable:hover,
+	.slt-signable:focus-visible {
+		background-color: rgba( 127, 178, 239, 0.16 );
+		box-shadow: 0 0 0 4px rgba( 127, 178, 239, 0.16 );
+	}
+}
+
+.slt-selection-btn {
+	position: absolute;
+	z-index: 99001;
+	padding: 8px 14px;
+	min-height: 40px;
+	border: 0;
+	border-radius: 8px;
+	background: #14487f;
+	color: #fff;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 0 6px 18px rgba( 12, 20, 35, 0.3 );
+}
+
+.slt-selection-btn[ hidden ] { display: none; }
+
+.slt-inline-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	min-height: 40px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: transparent;
+	color: #14487f;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+/* Motion ------------------------------------------------------------------ */
+
+@media ( prefers-reduced-motion: reduce ) {
+	.slt-signable { transition: none; }
+}
+
+/* Small screens ----------------------------------------------------------- */
+
+@media ( max-width: 600px ) {
+	.slt-root[ data-position^='bottom' ] { bottom: 12px; }
+	.slt-root[ data-position$='right' ] { right: 12px; }
+	.slt-root[ data-position$='left' ] { left: 12px; }
+
+	.slt-panel {
+		width: calc( 100vw - 24px );
+		max-height: 78vh;
+	}
+
+	.slt-launcher__label { display: none; }
+
+	.slt-launcher {
+		width: 56px;
+		height: 56px;
+		padding: 0;
+		justify-content: center;
+	}
+}
